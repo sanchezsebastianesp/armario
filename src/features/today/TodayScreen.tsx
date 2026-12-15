@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { CircleOff, CloudSun, MapPin, PenLine, Plus, RotateCcw, Shirt, X } from 'lucide-react';
+import { CloudSun, MapPin, PenLine, Plus, RotateCcw, Shirt, X } from 'lucide-react';
 import { navigate } from '../../app/router';
 import { Screen } from '../../app/Screen';
 import { useGarments, type Garment } from '../../db';
@@ -109,10 +109,6 @@ function Propuestas({ garments, tiempo, hoy }: { garments: Garment[]; tiempo: Es
         <div role="status" aria-live={tiempo.fase === 'cargando' ? 'off' : 'polite'}>
           <LineaTiempo tiempo={tiempo} hoy={hoy} />
         </div>
-        <p className={styles.estado}>
-          <Icon icon={CircleOff} size={20} />
-          <span>Sin IA</span>
-        </p>
       </div>
       <div className={styles.entradas}>
         <Button className={styles.entrada} icon={Shirt} onClick={() => setHoja('ancla')}>

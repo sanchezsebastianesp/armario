@@ -56,7 +56,6 @@ test.describe('Hoy: tiempo y ubicación', () => {
     await prepararHoy(page);
     await expect(page.getByText('Sin tiempo: no has elegido ciudad')).toBeVisible();
     await expect(frente(page)).toBeVisible();
-    await expect(page.getByText('Sin IA')).toBeVisible();
     expect(abierto).toEqual([]);
     await page.waitForTimeout(700);
     await sinViolaciones(page);

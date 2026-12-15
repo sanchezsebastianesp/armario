@@ -8,7 +8,7 @@ type Props = {
   title: string;
   /** Pantallas secundarias (Ajustes, Componentes): flecha de vuelta en lugar del icono de ajustes. */
   back?: boolean;
-  /** Bajo el título, dentro de la cabecera (Hoy: tiempo, estado de la IA y entradas a ancla y texto libre). */
+  /** Bajo el título, dentro de la cabecera (Hoy: tiempo y entradas a ancla y texto libre). */
   meta?: ReactNode;
   children: ReactNode;
 };
