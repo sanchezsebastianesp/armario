@@ -1,5 +1,6 @@
 // Textos y valores de los chips de la hoja de prenda (PLAN §4).
-import type { Garment, Season, Slot, Warmth, Formality } from '../../db';
+import type { Garment, Slot, Warmth, Formality } from '../../db';
+import { CONFIG } from '../../engine/config';
 
 export const SLOT_LABELS: Record<Slot, string> = {
   top: 'Parte de arriba',
@@ -33,11 +34,15 @@ export const ABRIGO: { label: string; value: Warmth }[] = [
   { label: 'Abrigo', value: 5 },
 ];
 
-/** Estaciones que sugiere el abrigo elegido. El usuario no las edita en H2. */
-export function temporadasDesde(warmth: Warmth): Season[] {
-  if (warmth <= 2) return ['primavera', 'verano'];
-  if (warmth === 3) return ['primavera', 'otoño'];
-  return ['otoño', 'invierno'];
+export { temporadasDesde } from '../../db/temporadas';
+
+/** Etiqueta que el motor busca en el abrigo para preferirlo con lluvia (`CONFIG.weather.rainTag`). */
+export const ETIQUETA_LLUVIA = CONFIG.weather.rainTag;
+
+/** Las etiquetas de la prenda con la de lluvia puesta o quitada; el resto se queda como estaba. */
+export function etiquetasConLluvia(tags: readonly string[], impermeable: boolean): string[] {
+  const resto = tags.filter((t) => t.toLowerCase() !== ETIQUETA_LLUVIA);
+  return impermeable ? [...resto, ETIQUETA_LLUVIA] : resto;
 }
 
 /** "camiseta · negro, blanco" para leer la prenda sin ver la foto. */

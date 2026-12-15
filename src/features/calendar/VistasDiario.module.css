@@ -27,8 +27,10 @@
 
 .activa,
 .activa:hover {
-  border-color: var(--text);
+  /* Sin borde: el de 2 px es el del foco. La selección se lee por el fondo blanco, la sombra y el peso. */
+  border-color: transparent;
   background: var(--surface-2);
+  box-shadow: var(--shadow);
   color: var(--text);
   font-weight: 600;
 }

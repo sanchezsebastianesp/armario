@@ -19,7 +19,7 @@ import { Button } from '../../ui/Button';
 import { Chip } from '../../ui/Chip';
 import { Icon } from '../../ui/Icon';
 import { useObjectUrl } from './useObjectUrl';
-import { ABRIGO, FORMALIDAD, SLOT_LABELS, SLOT_SUGERENCIAS, describirPrenda, temporadasDesde } from './labels';
+import { ABRIGO, FORMALIDAD, SLOT_LABELS, SLOT_SUGERENCIAS, ETIQUETA_LLUVIA, describirPrenda, etiquetasConLluvia, temporadasDesde } from './labels';
 import styles from './AddGarmentSheet.module.css';
 
 type Etapa = 'elegir' | 'procesando' | 'confirmar';
@@ -36,6 +36,8 @@ type Borrador = {
   activos: string[];
   formality: Formality;
   warmth: Warmth;
+  /** Etiqueta de lluvia: solo cuenta en abrigos y chaquetas (el motor mira la prenda de encima). */
+  impermeable: boolean;
 };
 
 type Props = {
@@ -57,6 +59,7 @@ function borradorDesde(g: Garment): Borrador {
     activos: g.colors.map((c) => c.name),
     formality: g.formality,
     warmth: g.warmth,
+    impermeable: g.tags.some((t) => t.toLowerCase() === ETIQUETA_LLUVIA),
   };
 }
 
@@ -108,6 +111,7 @@ export function AddGarmentSheet({ editar, onGuardada }: Props) {
         activos: colors.map((c) => c.name),
         formality: 3,
         warmth: 3,
+        impermeable: false,
       });
       setEtapa('confirmar');
     } catch {
@@ -164,10 +168,10 @@ export function AddGarmentSheet({ editar, onGuardada }: Props) {
         patternScale: 1,
         formality: borrador.formality,
         warmth: borrador.warmth,
-        seasons: temporadasDesde(borrador.warmth),
+        seasons: temporadasDesde(borrador.warmth, borrador.slot),
         volume: editar?.volume ?? 'regular',
         texture: editar?.texture ?? 'lisa',
-        tags: editar?.tags ?? [],
+        tags: etiquetasConLluvia(editar?.tags ?? [], borrador.slot === 'outer' && borrador.impermeable),
         favorite: editar?.favorite ?? false,
         tagStatus: 'manual',
         wears: editar?.wears ?? 0,
@@ -312,6 +316,18 @@ export function AddGarmentSheet({ editar, onGuardada }: Props) {
           ))}
         </div>
       </fieldset>
+
+      {borrador.slot === 'outer' && (
+        <fieldset className={styles.campo}>
+          <legend className={styles.legend}>Lluvia</legend>
+          <div className={styles.chips}>
+            <Chip selected={borrador.impermeable} onClick={() => cambiar({ impermeable: !borrador.impermeable })}>
+              Impermeable
+            </Chip>
+          </div>
+          <p className={styles.nota}>Con lluvia, Hoy prefiere las prendas marcadas así.</p>
+        </fieldset>
+      )}
 
       {error && <p role="alert" className={styles.error}>{error}</p>}
 

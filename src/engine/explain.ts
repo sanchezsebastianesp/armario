@@ -1,5 +1,5 @@
 // Motivos de una línea (PLAN §6.7): plantillas según la regla que más destaca en el outfit.
-// Siempre ≤ 10 palabras. Sin IA el motivo es la plantilla; con IA (H8) se puede reescribir.
+// Siempre ≤ 10 palabras. El motivo es siempre la plantilla: la v1 no usa IA.
 import { CONFIG } from './config';
 import { fitOf } from './outfit';
 import type { PG } from './prepare';

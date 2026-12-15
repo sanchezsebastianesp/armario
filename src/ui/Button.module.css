@@ -19,7 +19,7 @@
 .btn:disabled,
 .btn:disabled:hover {
   border-color: var(--text-2);
-  background: transparent;
+  background: var(--bg);
   color: var(--text-2);
   cursor: not-allowed;
 }

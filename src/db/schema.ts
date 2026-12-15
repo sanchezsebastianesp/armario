@@ -1,5 +1,6 @@
 // Modelo de datos (PLAN §4, Dexie v1). Las fotos son Blob: viven en IndexedDB, no en la red.
 import Dexie, { type EntityTable } from 'dexie';
+import { temporadasDesde } from './temporadas';
 
 export const SLOTS = ['top', 'bottom', 'onepiece', 'outer', 'shoes', 'bag', 'acc'] as const;
 export type Slot = (typeof SLOTS)[number];
@@ -27,6 +28,7 @@ export type Garment = {
   texture: 'lisa' | 'punto' | 'densa' | 'brillante';
   tags: string[];
   favorite: boolean;
+  /** `'ia'` queda reservado para copias antiguas: la v1 etiqueta siempre a mano. */
   tagStatus: 'manual' | 'ia' | 'pendiente';
   wears: number;
   lastWorn?: string;
@@ -67,5 +69,17 @@ export class ArmarioDB extends Dexie {
       model: 'key',
       settings: 'key',
     });
+    // v2 (H9): las temporadas de «Entretiempo» dejaban fuera el invierno. Se recalculan con la regla nueva
+    // (el usuario nunca las edita, así que no se pierde nada).
+    this.version(2)
+      .stores({})
+      .upgrade((tx) =>
+        tx
+          .table<Garment, string>('garments')
+          .toCollection()
+          .modify((g) => {
+            g.seasons = temporadasDesde(g.warmth, g.slot);
+          }),
+      );
   }
 }

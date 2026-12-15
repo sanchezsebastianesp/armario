@@ -38,10 +38,12 @@
   background: var(--surface);
 }
 
-/* Activo: borde grueso, texto principal y peso, no solo color. */
+/* Activo: fondo blanco con sombra, texto principal y peso, no solo color. El borde de 2 px queda para el foco. */
 .periodoActivo,
 .periodoActivo:hover {
-  border: 2px solid var(--text);
+  border-color: transparent;
+  background: var(--surface-2);
+  box-shadow: var(--shadow);
   color: var(--text);
   font-weight: 600;
 }
@@ -60,7 +62,6 @@
 .barra,
 .sugerencia {
   animation: entrar 240ms var(--ease) both;
-  animation-delay: calc(var(--i, 0) * 60ms);
 }
 
 .barra {

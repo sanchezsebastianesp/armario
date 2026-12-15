@@ -99,3 +99,10 @@
   font-size: var(--fs-14);
   font-weight: 600;
 }
+
+.nota {
+  margin: 0;
+  color: var(--text-2);
+  font-size: var(--fs-14);
+  line-height: 1.4;
+}

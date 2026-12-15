@@ -58,12 +58,11 @@
   border-radius: var(--r-card);
   background: var(--surface-2);
   animation: entrar 240ms var(--ease) both;
-  animation-delay: calc(var(--i, 0) * 60ms);
 }
 
-/* Hoy: borde grueso y la palabra «Hoy», no solo un color. */
+/* Hoy: la palabra «Hoy» y un borde más oscuro, no solo un color. El borde de 2 px queda para el foco. */
 .hoy {
-  border: 2px solid var(--text);
+  border-color: var(--text-2);
 }
 
 .fecha {

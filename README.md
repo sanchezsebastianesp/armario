@@ -4,9 +4,9 @@ App web instalable (PWA) para organizar tu ropa y combinar outfits. Subes fotos 
 
 - **Local primero.** Las fotos y los datos se guardan solo en el dispositivo (IndexedDB). No hay cuentas ni servidor.
 - **Accesible.** No transmite significado solo con color: pensada para personas con daltonismo.
-- **Sin coste.** Todo corre en el navegador; la IA local es opcional.
+- **Sin coste y sin IA.** Todo corre en el navegador: el color lo calcula la propia app, las prendas se etiquetan a mano y los motivos son plantillas. Solo se consulta Open-Meteo para el tiempo.
 
-Estado: en desarrollo. El nombre es provisional.
+Estado: versión 1. El nombre es provisional.
 
 ## Desarrollo
 

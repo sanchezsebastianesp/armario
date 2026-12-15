@@ -1,4 +1,4 @@
-import { useEffect, useId, useMemo, useState, type CSSProperties, type FormEvent } from 'react';
+import { useEffect, useId, useMemo, useState, type FormEvent } from 'react';
 import {
   Check,
   CircleCheck,
@@ -83,14 +83,12 @@ function Celda({
   h,
   items,
   garment,
-  orden,
   onAbrir,
   onQuitar,
 }: {
   h: Hueco;
   items: Items;
   garment: Garment | undefined;
-  orden: number;
   onAbrir: () => void;
   onQuitar: () => void;
 }) {
@@ -98,7 +96,7 @@ function Celda({
   const ancha = h.id === 'abajo' && !!items.onepiece;
   const nombre = garment ? describirPrenda(garment) : 'Vacío';
   return (
-    <li className={cx(styles.celda, ancha && styles.ancha)} style={{ '--i': orden } as CSSProperties}>
+    <li className={cx(styles.celda, ancha && styles.ancha)}>
       <button type="button" className={cx(styles.hueco, garment ? styles.lleno : styles.libre)} onClick={onAbrir}>
         <span className={styles.marco}>
           {garment ? <FotoPrenda garment={garment} className={styles.foto} /> : <Silhouette slot={h.id} />}
@@ -160,7 +158,7 @@ function ElegirPrenda({
                   <button
                     type="button"
                     className={cx(styles.opcion, elegida && styles.elegida)}
-                    aria-current={elegida ? 'true' : undefined}
+                    aria-pressed={elegida}
                     onClick={() => onElegir(g)}
                   >
                     <span className={styles.opcionMarco}>
@@ -496,7 +494,7 @@ export function BuilderScreen() {
           Huecos del outfit
         </h2>
         <ul className={styles.grid}>
-          {huecosVisibles(items).map((h, i) => {
+          {huecosVisibles(items).map((h) => {
             const o = ocupante(items, h);
             return (
               <Celda
@@ -504,7 +502,6 @@ export function BuilderScreen() {
                 h={h}
                 items={items}
                 garment={o ? porId.get(o.id) : undefined}
-                orden={i}
                 onAbrir={() => setHoja({ tipo: 'hueco', id: h.id })}
                 onQuitar={() => quitarDe(h)}
               />

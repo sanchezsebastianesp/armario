@@ -1,5 +1,4 @@
-// Texto libre → restricciones (PLAN §6.6). Sin IA, un parser de palabras clave en español;
-// con IA (H8) el modelo devuelve el mismo esquema y se valida con `validarRestricciones`.
+// Texto libre → restricciones (PLAN §6.6): un parser de palabras clave en español, sin IA.
 // Nada se ejecuta sin pasar por zod: lo que no encaja en el esquema no llega al motor.
 import { z } from 'zod';
 import {

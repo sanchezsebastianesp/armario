@@ -131,7 +131,10 @@ describe('copia de seguridad: archivos que no valen', () => {
     copia.tables.garments[1].slot = 'sombrero';
     const r = leerCopia(JSON.stringify(copia));
     expect(r.ok).toBe(false);
-    if (!r.ok) expect(r.mensaje).toMatch(/garments › 1 › slot/);
+    if (!r.ok) {
+      expect(r.detalle).toMatch(/garments › 1 › slot/);
+      expect(r.mensaje).not.toMatch(/garments|slot|›/); // la usuaria no ve rutas técnicas
+    }
   });
 
   it('foto con base64 roto', async () => {

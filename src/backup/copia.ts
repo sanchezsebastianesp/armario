@@ -53,7 +53,7 @@ export function serializar(copia: CopiaArchivo): string {
   return JSON.stringify(copia);
 }
 
-export type Lectura = { ok: true; copia: CopiaArchivo } | { ok: false; mensaje: string };
+export type Lectura = { ok: true; copia: CopiaArchivo } | { ok: false; mensaje: string; /** Dónde falla, para quien depure; no se enseña a la usuaria. */ detalle?: string };
 
 const NO_ES_COPIA = 'Este archivo no parece una copia de Armario. Elige el .json que guardaste desde Ajustes.';
 
@@ -81,7 +81,7 @@ export function leerCopia(texto: string): Lectura {
   if (!completa.success) {
     const fallo = completa.error.issues[0];
     const donde = fallo?.path.join(' › ') ?? 'desconocido';
-    return { ok: false, mensaje: `La copia está dañada o incompleta (falla en: ${donde}). No he cambiado nada.` };
+    return { ok: false, mensaje: 'La copia está dañada o incompleta. No he cambiado nada.', detalle: `falla en: ${donde}` };
   }
   return { ok: true, copia: completa.data };
 }

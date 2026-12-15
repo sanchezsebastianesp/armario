@@ -1,4 +1,4 @@
-import { useMemo, useState, type CSSProperties } from 'react';
+import { useMemo, useState } from 'react';
 import { ChevronLeft, ChevronRight, Pencil, Plus } from 'lucide-react';
 import { navigate } from '../../app/router';
 import { Screen } from '../../app/Screen';
@@ -69,7 +69,7 @@ export function CalendarScreen() {
 
         {/* La lista sale al momento (y con ella la cascada); lo apuntado llega cuando carga la base. */}
         <ol key={lunes} className={styles.dias} aria-label="Días de la semana">
-          {dias.map((fecha, i) => {
+          {dias.map((fecha) => {
             const registros = porDia.get(fecha) ?? [];
             const etiqueta = etiquetaDia(fecha);
             const esHoy = fecha === hoy;
@@ -77,7 +77,6 @@ export function CalendarScreen() {
               <li
                 key={fecha}
                 className={cx(styles.dia, esHoy && styles.hoy)}
-                style={{ '--i': i } as CSSProperties}
                 aria-current={esHoy ? 'date' : undefined}
               >
                 <time dateTime={fecha} className={styles.fecha}>

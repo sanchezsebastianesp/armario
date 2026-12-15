@@ -13,7 +13,6 @@
   position: relative;
   min-width: 0;
   animation: entrar 240ms var(--ease) both;
-  animation-delay: calc(var(--i, 0) * 60ms);
 }
 
 /* Vestido o mono: ocupa arriba y abajo. */
@@ -371,7 +370,8 @@
 /* ---- botón fijo ------------------------------------------------------------------------- */
 
 .espacioDock {
-  height: 56px;
+  /* Botón de 56 px + el hueco de 16 px sobre la barra inferior: al llegar al final no tapa nada. */
+  height: calc(56px + var(--s4));
 }
 
 .dock {

@@ -20,6 +20,11 @@ test('una ruta desconocida vuelve a Hoy', async ({ page }) => {
 
 test('"Saltar al contenido" es lo primero que enfoca el teclado y lleva a <main>', async ({ page }) => {
   await page.goto('./');
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  // En Edge sin ventana, la página a veces no tiene el foco del sistema y el primer Tab solo se lo da al documento.
+  // Se le da el foco como lo tendría una persona que acaba de abrir la app, sin tocar nada de la app.
+  await page.bringToFront();
+  await expect.poll(() => page.evaluate(() => document.hasFocus())).toBe(true);
   await page.keyboard.press('Tab');
   const skip = page.getByRole('link', { name: 'Saltar al contenido' });
   await expect(skip).toBeFocused();

@@ -1,4 +1,4 @@
-import { useMemo, useState, type CSSProperties } from 'react';
+import { useMemo, useState } from 'react';
 import { ChartBar, CircleAlert, Hourglass, RotateCcw, TriangleAlert } from 'lucide-react';
 import { navigate } from '../../app/router';
 import { Screen } from '../../app/Screen';
@@ -23,8 +23,8 @@ const NUNCA_VISIBLES = 6;
 function Barras({ filas, etiqueta }: { filas: readonly Fila[]; etiqueta: string }) {
   return (
     <ol className={styles.barras} aria-label={etiqueta}>
-      {filas.map((f, i) => (
-        <li key={f.id} className={styles.barra} style={{ '--i': i } as CSSProperties}>
+      {filas.map((f) => (
+        <li key={f.id} className={styles.barra}>
           {f.prendas.length > 0 && <Miniatura prendas={f.prendas} tam="sm" />}
           <div className={styles.barraCuerpo}>
             <p className={styles.barraTexto}>
@@ -78,8 +78,8 @@ function QueMeFalta({ garments, hoy }: { garments: Parameters<typeof useFalta>[0
           ))}
           {r.falta.top.length > 0 ? (
             <ol className={styles.falta} aria-label="Básicos sugeridos">
-              {r.falta.top.map((s, i) => (
-                <li key={s.id} className={styles.sugerencia} style={{ '--i': i } as CSSProperties}>
+              {r.falta.top.map((s) => (
+                <li key={s.id} className={styles.sugerencia}>
                   {s.texto.startsWith(s.etiqueta) ? (
                     <>
                       <span className={styles.sugerenciaEtiqueta}>{s.etiqueta}</span>

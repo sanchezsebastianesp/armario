@@ -170,7 +170,7 @@ test('crear: elegir por huecos, ayuda de color en palabras y guardar con etiquet
   // Cambiar: la hoja marca la elegida y se sustituye.
   await page.getByRole('button', { name: 'Calzado: zapatillas · blanco' }).click();
   const hoja = page.getByRole('dialog', { name: 'Calzado' });
-  await expect(hoja.getByRole('button', { name: /^zapatillas · blanco/ })).toHaveAttribute('aria-current', 'true');
+  await expect(hoja.getByRole('button', { name: /^zapatillas · blanco/ })).toHaveAttribute('aria-pressed', 'true');
   await expectNoViolations(page);
   await hoja.getByRole('button', { name: /^botines · negro/ }).click();
   await expect(page.getByRole('button', { name: 'Calzado: botines · negro' })).toBeVisible();

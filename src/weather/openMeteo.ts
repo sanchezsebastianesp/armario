@@ -176,7 +176,7 @@ export function edadHoras(obtenidoEn: string, ahora: Date): number {
 
 /** "Tiempo de hace 5 h". */
 export function avisoEdad(horas: number): string {
-  if (!Number.isFinite(horas)) return 'Tiempo de hace un tiempo';
+  if (!Number.isFinite(horas)) return 'Tiempo guardado, de fecha desconocida';
   if (horas < 1) return 'Tiempo de hace menos de 1 h';
   if (horas < 48) return `Tiempo de hace ${Math.floor(horas)} h`;
   return `Tiempo de hace ${Math.floor(horas / 24)} días`;
