@@ -1,0 +1,90 @@
+.stack {
+  display: grid;
+  padding-top: var(--s4);
+}
+
+.stack > * {
+  grid-area: 1 / 1;
+}
+
+.behind {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  transform-origin: top center;
+}
+
+.behindFar {
+  transform: translateY(-16px) scale(0.92);
+}
+
+.behindNear {
+  transform: translateY(-8px) scale(0.96);
+}
+
+/* Las cartas de detrás llevan transform y se pintarían encima: la frontal sube de capa. */
+.frontCard {
+  position: relative;
+  z-index: 1;
+}
+
+.front {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s4);
+  padding: var(--s4) 0;
+  text-align: center;
+}
+
+.disc {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--peach);
+  color: var(--text);
+}
+
+.heading {
+  font-size: var(--fs-20);
+}
+
+.text {
+  max-width: 32ch;
+  color: var(--text-2);
+}
+
+.progress {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s2);
+  width: 100%;
+}
+
+.segments {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: var(--s1);
+  width: 100%;
+}
+
+/* Vacío: contorno en --text-2 (contraste 3:1 o más); lleno: relleno sólido. */
+.segment {
+  height: 8px;
+  border: 1px solid var(--text-2);
+  border-radius: var(--r-chip);
+  background: transparent;
+}
+
+.segmentOn {
+  border-color: var(--text);
+  background: var(--text);
+}
+
+.count {
+  color: var(--text-2);
+  font-size: var(--fs-14);
+}

@@ -1,90 +1,77 @@
-.stack {
-  display: grid;
-  padding-top: var(--s4);
-}
-
-.stack > * {
-  grid-area: 1 / 1;
-}
-
-.behind {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--r-card);
-  transform-origin: top center;
-}
-
-.behindFar {
-  transform: translateY(-16px) scale(0.92);
-}
-
-.behindNear {
-  transform: translateY(-8px) scale(0.96);
-}
-
-/* Las cartas de detrás llevan transform y se pintarían encima: la frontal sube de capa. */
-.frontCard {
-  position: relative;
-  z-index: 1;
-}
-
-.front {
+.meta {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: var(--s4);
-  padding: var(--s4) 0;
-  text-align: center;
+  gap: var(--s1);
+  color: var(--text-2);
 }
 
-.disc {
-  display: grid;
-  place-items: center;
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  background: var(--peach);
+.estados {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--s4);
+  row-gap: var(--s1);
+}
+
+.estado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2);
+  margin: 0;
+  font-size: var(--fs-14);
+}
+
+.estado > svg {
+  flex: none;
+}
+
+.aviso {
+  font-weight: 400;
+}
+
+.enlace {
+  min-height: 48px;
+  padding: 0 var(--s2);
+  color: var(--accent-ink);
+  font-size: var(--fs-14);
+}
+
+.entradas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  margin-top: var(--s2);
+}
+
+/* Entradas a ancla y texto libre: píldoras de 48 dp, sin rojo (el protagonista es "Me lo pongo hoy"). */
+.meta .entrada {
+  min-height: 48px;
+  padding: 0 var(--s3);
+  border-radius: var(--r-chip);
+  background: var(--surface);
+  font-size: var(--fs-14);
+}
+
+.modo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s2);
+  margin-top: var(--s2);
+  padding: var(--s1) var(--s1) var(--s1) var(--s4);
+  border-radius: var(--r-btn);
+  background: var(--lilac);
   color: var(--text);
 }
 
-.heading {
-  font-size: var(--fs-20);
-}
-
-.text {
-  max-width: 32ch;
-  color: var(--text-2);
-}
-
-.progress {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--s2);
-  width: 100%;
-}
-
-.segments {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: var(--s1);
-  width: 100%;
-}
-
-/* Vacío: contorno en --text-2 (contraste 3:1 o más); lleno: relleno sólido. */
-.segment {
-  height: 8px;
-  border: 1px solid var(--text-2);
-  border-radius: var(--r-chip);
-  background: transparent;
-}
-
-.segmentOn {
-  border-color: var(--text);
-  background: var(--text);
-}
-
-.count {
-  color: var(--text-2);
+.modoTexto {
+  min-width: 0;
   font-size: var(--fs-14);
+  font-weight: 600;
+}
+
+.preparando {
+  padding: var(--s8) 0;
+  color: var(--text-2);
+  text-align: center;
 }

@@ -43,7 +43,8 @@ export type Outfit = {
   createdAt: string;
 };
 
-export type Swipe = { id?: number; outfitKey: string; liked: boolean; at: string; features: string[] };
+/** `peso`: 1,5 si fue "me lo pongo hoy" (el motor no lo aplica solo); ausente = 1. */
+export type Swipe = { id?: number; outfitKey: string; liked: boolean; at: string; features: string[]; peso?: number };
 export type Wear = { id?: number; date: string; outfitId?: string; garmentIds: string[]; status: 'puesto' | 'planeado' };
 export type ModelRow = { key: 'model'; w: Record<string, number>; n: number };
 export type SettingRow = { key: string; value: unknown };

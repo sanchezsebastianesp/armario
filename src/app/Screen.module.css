@@ -1,8 +1,14 @@
 .header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--s2);
   padding: var(--s4) var(--page-x) var(--s2);
+}
+
+.meta {
+  flex: 1 1 100%;
+  min-width: 0;
 }
 
 .title {

@@ -1,5 +1,6 @@
 import { Screen } from '../../app/Screen';
 import { Card } from '../../ui/Card';
+import { LocationCard } from './LocationCard';
 import styles from './SettingsScreen.module.css';
 
 export function SettingsScreen() {
@@ -9,11 +10,12 @@ export function SettingsScreen() {
         <h2 id="ajustes-datos">Tus datos</h2>
         <p className={styles.text}>Tus datos viven solo en este móvil. Nada se sube a internet.</p>
       </Card>
+      <LocationCard />
       <Card as="section" aria-labelledby="ajustes-creditos">
         <h2 id="ajustes-creditos">Créditos y licencias</h2>
         <ul className={styles.list}>
           <li>
-            Previsión del tiempo:{' '}
+            Previsión del tiempo y búsqueda de ciudades:{' '}
             <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">
               Open-Meteo.com
               <span className="visually-hidden"> (se abre en otra pestaña)</span>

@@ -1,0 +1,40 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+}
+
+.etiqueta {
+  font-weight: 600;
+}
+
+.campo {
+  width: 100%;
+  min-height: 96px;
+  padding: var(--s3) var(--s4);
+  border: 1px solid var(--text-2);
+  border-radius: var(--r-btn);
+  background: var(--surface-2);
+  color: var(--text);
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.campo::placeholder {
+  color: var(--text-2);
+}
+
+.ayuda {
+  color: var(--text-2);
+  font-size: var(--fs-14);
+}
+
+.aviso {
+  min-height: 0;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.aviso:empty {
+  display: none;
+}

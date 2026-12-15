@@ -15,9 +15,13 @@
   transition: background-color 160ms var(--ease);
 }
 
-.btn:disabled {
+/* Deshabilitado: contorno y texto en --text-2 (legible, no solo más pálido). */
+.btn:disabled,
+.btn:disabled:hover {
+  border-color: var(--text-2);
+  background: transparent;
+  color: var(--text-2);
   cursor: not-allowed;
-  opacity: 0.55;
 }
 
 .lg {

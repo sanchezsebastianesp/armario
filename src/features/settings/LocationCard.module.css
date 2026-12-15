@@ -1,0 +1,99 @@
+.texto,
+.privacidad {
+  margin-top: var(--s2);
+  color: var(--text-2);
+}
+
+.privacidad {
+  font-size: var(--fs-14);
+}
+
+.actual {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  margin-top: var(--s4);
+  font-weight: 600;
+}
+
+.actual > svg {
+  flex: none;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  margin-top: var(--s4);
+}
+
+.etiqueta {
+  font-weight: 600;
+}
+
+.fila {
+  display: flex;
+  gap: var(--s2);
+}
+
+.campo {
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 var(--s4);
+  border: 1px solid var(--text-2);
+  border-radius: var(--r-btn);
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.campo::placeholder {
+  color: var(--text-2);
+}
+
+.aviso {
+  margin-top: var(--s2);
+  font-weight: 600;
+}
+
+.aviso:empty {
+  display: none;
+}
+
+.lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  margin: var(--s3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Resultados como lista plana con separadores: no son tarjetas dentro de la tarjeta de ajustes. */
+.opcion {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  min-height: 56px;
+  padding: var(--s2) 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+}
+
+.opcion:hover .nombre {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.nombre {
+  font-weight: 600;
+}
+
+.detalle {
+  color: var(--text-2);
+  font-size: var(--fs-14);
+}
