@@ -1,0 +1,205 @@
+.seccion {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+}
+
+.explica,
+.pie,
+.vacio {
+  color: var(--text-2);
+  font-size: var(--fs-14);
+  line-height: 1.4;
+}
+
+.pie {
+  padding-bottom: var(--s4);
+}
+
+.periodos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s2);
+}
+
+.periodo {
+  min-height: 48px;
+  padding: 0 var(--s3);
+  border: 1px solid var(--border);
+  border-radius: var(--r-btn);
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-size: var(--fs-14);
+  font-weight: 500;
+  transition: background-color 160ms var(--ease);
+}
+
+.periodo:hover {
+  background: var(--surface);
+}
+
+/* Activo: borde grueso, texto principal y peso, no solo color. */
+.periodoActivo,
+.periodoActivo:hover {
+  border: 2px solid var(--text);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.barras,
+.nunca,
+.falta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.barra,
+.sugerencia {
+  animation: entrar 240ms var(--ease) both;
+  animation-delay: calc(var(--i, 0) * 60ms);
+}
+
+.barra {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+}
+
+.barraCuerpo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--s1);
+  min-width: 0;
+}
+
+.barraTexto {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s3);
+  font-size: var(--fs-14);
+  line-height: 1.4;
+}
+
+.barraEtiqueta {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.barraValor {
+  flex: none;
+  color: var(--text);
+  font-weight: 600;
+  text-align: right;
+}
+
+.pista {
+  display: block;
+  height: 8px;
+  overflow: hidden;
+  border-radius: var(--r-chip);
+  background: var(--surface);
+}
+
+.relleno {
+  display: block;
+  height: 100%;
+  min-width: 4px;
+  border-radius: var(--r-chip);
+  background: var(--text-2);
+}
+
+.nuncaFila {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  font-size: var(--fs-14);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.sugerencia {
+  padding: var(--s3) var(--s4);
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  background: var(--surface-2);
+  font-size: var(--fs-16);
+  line-height: 1.4;
+}
+
+.sugerenciaEtiqueta {
+  font-weight: 600;
+}
+
+.nota,
+.aviso,
+.error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s2);
+  margin: 0;
+  font-size: var(--fs-14);
+  line-height: 1.4;
+}
+
+.nota {
+  color: var(--text-2);
+}
+
+.aviso {
+  padding: var(--s3);
+  border-radius: var(--r-btn);
+  background: var(--peach);
+  color: var(--text);
+}
+
+.error {
+  color: var(--error);
+  font-weight: 600;
+}
+
+.nota svg,
+.aviso svg,
+.error svg {
+  flex: none;
+}
+
+.fallo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s3);
+}
+
+@keyframes entrar {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fundido {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .barra,
+  .sugerencia {
+    animation-name: fundido;
+    animation-delay: 0ms;
+  }
+}

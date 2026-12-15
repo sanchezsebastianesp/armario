@@ -1,6 +1,7 @@
 // Escrituras de la pantalla Hoy: cada swipe y "me lo pongo hoy" (PLAN §6.4, §9 H4).
 // Todo en una transacción: el swipe y el modelo no pueden quedar a medias.
 import { db, type Outfit, type Slot } from './index';
+import { sumarUsoAPrendas } from './sumarUso';
 
 export type SwipeGuardado = {
   outfitKey: string;
@@ -48,14 +49,7 @@ export async function ponerseHoy(p: PuestaHoy): Promise<{ outfitId: string; wear
     };
     await db.outfits.put(outfit);
     const wearId = await db.wears.add({ date: p.fecha, outfitId, garmentIds, status: 'puesto' });
-    for (const id of garmentIds) {
-      const g = await db.garments.get(id);
-      if (!g) continue;
-      await db.garments.update(id, {
-        wears: (g.wears ?? 0) + 1,
-        lastWorn: g.lastWorn && g.lastWorn > p.fecha ? g.lastWorn : p.fecha,
-      });
-    }
+    await sumarUsoAPrendas(garmentIds, p.fecha);
     await db.swipes.add({ outfitKey: p.outfitKey, liked: true, at: p.at ?? new Date().toISOString(), features: p.features, peso: p.peso });
     await db.model.put({ key: 'model', w: p.model.w, n: p.model.n });
     return { outfitId, wearId: wearId as number };

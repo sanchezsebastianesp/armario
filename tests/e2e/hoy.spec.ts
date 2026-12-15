@@ -246,6 +246,37 @@ test.describe('Hoy: pila, swipe y aprendizaje', () => {
     }
   });
 
+  test('"Me lo pongo hoy" y el Diario comparten las cuentas: el mismo outfit no se cuenta dos veces y quitarlo lo deja a cero', async ({ page }) => {
+    await prepararHoy(page);
+    await expect(frente(page)).toBeVisible();
+    const hoy = await fechaDeHoy(page);
+    await decidirYEsperar(page, () => page.getByRole('button', { name: 'Me lo pongo hoy' }).click());
+    await expect.poll(async () => (await leerTabla(page, 'wears')).length).toBe(1);
+    const [wear] = await leerTabla<{ garmentIds: string[]; outfitId: string }>(page, 'wears');
+    type Uso = { id: string; wears: number; lastWorn?: string };
+    const usos = async () => (await leerTabla<Uso>(page, 'garments')).filter((g) => wear.garmentIds.includes(g.id));
+    for (const g of await usos()) expect(g).toMatchObject({ wears: 1, lastWorn: hoy });
+
+    // En el Diario, apuntar ese mismo outfit el mismo día como «Me lo puse» no suma otro uso.
+    await page.goto('./#/diario');
+    await page.getByRole('button', { name: /^Cambiar el / }).click();
+    const hoja = page.getByRole('dialog');
+    await hoja.getByRole('radio', { name: / · / }).first().locator('xpath=ancestor::label[1]').click();
+    await hoja.getByRole('button', { name: 'Guardar en el diario' }).click();
+    await expect(page.getByText('Ya estaba apuntado como Me lo puse.')).toBeVisible();
+    expect(await leerTabla(page, 'wears')).toHaveLength(1);
+    for (const g of await usos()) expect(g).toMatchObject({ wears: 1, lastWorn: hoy });
+
+    // Quitarlo devuelve el uso exacto que sumó Hoy: ni queda uno de más ni se pasa a negativo.
+    await page.getByRole('button', { name: /^Cambiar el / }).click();
+    await page.getByRole('dialog').getByRole('button', { name: 'Quitar' }).click();
+    await expect.poll(async () => (await leerTabla(page, 'wears')).length).toBe(0);
+    for (const g of await usos()) {
+      expect(g.wears).toBe(0);
+      expect(g.lastWorn).toBeUndefined();
+    }
+  });
+
   test('arrastre corto: la carta vuelve; arrastre largo: se descarta. Con movimiento reducido no gira', async ({ page }) => {
     await prepararHoy(page);
     const carta = frente(page);

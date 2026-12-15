@@ -1,42 +1,164 @@
-.week {
+.semana {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+}
+
+.cabecera {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+}
+
+.rango {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+}
+
+.flecha,
+.accion {
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: var(--s1);
+  place-items: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: var(--r-btn);
+  background: transparent;
+  color: var(--text);
+  transition: background-color 160ms var(--ease);
+}
+
+.flecha:hover,
+.accion:hover {
+  background: var(--surface);
+}
+
+.volver {
+  align-self: center;
+}
+
+.dias {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
   margin: 0;
-  padding: 0;
+  padding: 0 0 calc(var(--nav-h) + 112px + env(safe-area-inset-bottom));
   list-style: none;
 }
 
-.day {
+/* Cascada: cada día entra 60 ms después del anterior (fundido y 8 px). */
+.dia {
   display: flex;
-  justify-content: center;
-  min-height: 88px;
-  padding: var(--s2) 0;
-  border: 2px solid transparent;
-  border-radius: var(--r-btn);
-  background: var(--surface);
-  color: var(--text-2);
+  align-items: flex-start;
+  gap: var(--s3);
+  padding: var(--s3);
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  background: var(--surface-2);
+  animation: entrar 240ms var(--ease) both;
+  animation-delay: calc(var(--i, 0) * 60ms);
 }
 
-.today {
-  border-color: var(--text);
-  background: var(--surface-2);
+/* Hoy: borde grueso y la palabra «Hoy», no solo un color. */
+.hoy {
+  border: 2px solid var(--text);
+}
+
+.fecha {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  width: 48px;
+  color: var(--text-2);
+  font-size: var(--fs-14);
+  line-height: 1.3;
+}
+
+.hoy .fecha {
   color: var(--text);
   font-weight: 600;
 }
 
-.time {
+.numero {
+  color: var(--text);
+  font-size: var(--fs-20);
+  font-weight: 600;
+}
+
+.marcaHoy {
+  margin-top: var(--s1);
+  padding: 0 var(--s2);
+  border-radius: var(--r-chip);
+  background: var(--blush);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.contenido {
   display: flex;
+  flex: 1;
   flex-direction: column;
-  align-items: center;
+  gap: var(--s3);
+  min-width: 0;
+  min-height: 48px;
+  justify-content: center;
+}
+
+.vacio {
+  color: var(--text-2);
   font-size: var(--fs-14);
-  line-height: 1.5;
 }
 
-.number {
-  font-size: var(--fs-16);
+.registro {
+  display: flex;
+  gap: var(--s3);
+  min-width: 0;
 }
 
-.mark {
-  min-height: calc(var(--fs-14) * 1.5);
+.detalle {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--s1);
+  min-width: 0;
+}
+
+.dock {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + var(--s4));
+  z-index: 5;
+  width: min(100%, var(--shell-max));
+  padding: 0 var(--page-x);
+  transform: translateX(-50%);
+}
+
+@keyframes entrar {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fundido {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dia {
+    animation-name: fundido;
+    animation-delay: 0ms;
+  }
 }
