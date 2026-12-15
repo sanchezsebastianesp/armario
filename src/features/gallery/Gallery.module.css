@@ -1,0 +1,36 @@
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3);
+}
+
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--s2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.swatchDark,
+.swatchLight {
+  padding: var(--s3);
+  border: 1px solid var(--border);
+  border-radius: var(--r-btn);
+  font-size: var(--fs-14);
+}
+
+.swatchDark {
+  color: var(--on-primary);
+}
+
+.swatchLight {
+  color: var(--text);
+}

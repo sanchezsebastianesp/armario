@@ -1,0 +1,42 @@
+.week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: var(--s1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.day {
+  display: flex;
+  justify-content: center;
+  min-height: 88px;
+  padding: var(--s2) 0;
+  border: 2px solid transparent;
+  border-radius: var(--r-btn);
+  background: var(--surface);
+  color: var(--text-2);
+}
+
+.today {
+  border-color: var(--text);
+  background: var(--surface-2);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.time {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: var(--fs-14);
+  line-height: 1.5;
+}
+
+.number {
+  font-size: var(--fs-16);
+}
+
+.mark {
+  min-height: calc(var(--fs-14) * 1.5);
+}

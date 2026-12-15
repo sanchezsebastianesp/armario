@@ -1,0 +1,9 @@
+.dock {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + var(--s4));
+  z-index: 5;
+  width: min(100%, var(--shell-max));
+  padding: 0 var(--page-x);
+  transform: translateX(-50%);
+}

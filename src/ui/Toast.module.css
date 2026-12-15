@@ -1,0 +1,57 @@
+.region {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  /* Por encima del botón fijo de cada pantalla, para no taparlo. */
+  bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + var(--s4) + 56px + var(--s3));
+  width: min(100%, var(--shell-max));
+  padding: 0 var(--page-x);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  z-index: 11;
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  padding: var(--s3) var(--s4);
+  background: var(--surface-2);
+  color: var(--text);
+  border-radius: var(--r-btn);
+  box-shadow: var(--shadow);
+  animation: toast-in 160ms var(--ease);
+  pointer-events: auto;
+}
+
+.text {
+  flex: 1;
+}
+
+.icon {
+  display: inline-flex;
+  flex: none;
+}
+
+.ok .icon {
+  color: var(--ok);
+}
+
+.error .icon {
+  color: var(--error);
+}
+
+.info .icon {
+  color: var(--text-2);
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

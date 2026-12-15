@@ -1,0 +1,45 @@
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s3);
+  padding: var(--s8) var(--s4);
+  text-align: center;
+}
+
+.disc {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  color: var(--text);
+}
+
+.mint {
+  background: var(--mint);
+}
+
+.lilac {
+  background: var(--lilac);
+}
+
+.peach {
+  background: var(--peach);
+}
+
+.blush {
+  background: var(--blush);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--fs-20);
+  line-height: 1.15;
+}
+
+.text {
+  margin: 0;
+  max-width: 32ch;
+  color: var(--text-2);
+}

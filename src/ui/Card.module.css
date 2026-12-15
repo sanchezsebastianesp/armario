@@ -1,0 +1,32 @@
+.card {
+  min-width: 0;
+  padding: var(--s4);
+  border-radius: var(--r-card);
+  color: var(--text);
+}
+
+.flat {
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.raised {
+  background: var(--surface-2);
+  box-shadow: var(--shadow);
+}
+
+.mint {
+  background: var(--mint);
+}
+
+.lilac {
+  background: var(--lilac);
+}
+
+.peach {
+  background: var(--peach);
+}
+
+.blush {
+  background: var(--blush);
+}

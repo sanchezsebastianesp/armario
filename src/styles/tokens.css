@@ -1,0 +1,60 @@
+/* Tokens "Algodón de tarde" (PLAN §3.2). Fuente única de color y medidas.
+   tests/unit/contrast.test.ts lee los #hex de este archivo y comprueba AA. */
+:root {
+  /* Superficies y texto */
+  --bg: #FBF8F6;
+  --surface: #F4EFEF;
+  --surface-2: #FFFFFF;
+  --border: #E6DEDF;
+  --text: #2E2A33;
+  --text-2: #5E5870;
+
+  /* Acento: un solo protagonista rojo por pantalla */
+  --primary: #B5485B;
+  --on-primary: #FFFFFF;
+  --accent-ink: #8A3443;
+
+  /* Pasteles: solo fondos, siempre junto a texto en --text */
+  --mint: #CFE3DA;
+  --lilac: #E9DDF2;
+  --peach: #F6DCCB;
+  --blush: #F3B9B9;
+
+  /* Estados: siempre con icono y texto, nunca solo color */
+  --warn: #7A4E00;
+  --ok: #2F6B57;
+  --error: #A23B3B;
+
+  /* Forma */
+  --r-card: 20px;
+  --r-btn: 14px;
+  --r-chip: 999px;
+  --shadow: 0 6px 24px rgba(46, 42, 51, 0.08);
+  --scrim: rgba(46, 42, 51, 0.4);
+
+  /* Espaciado (múltiplos de 4) */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s6: 24px;
+  --s8: 32px;
+  --page-x: 16px;
+  --block-gap: 24px;
+
+  /* Movimiento */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Tipografía */
+  --font-display: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+  --font-body: 'Figtree Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --fs-14: 0.875rem;
+  --fs-16: 1rem;
+  --fs-20: 1.25rem;
+  --fs-28: 1.75rem;
+  --fs-36: 2.25rem;
+
+  /* Medidas de la app */
+  --nav-h: 72px;
+  --shell-max: 480px;
+}
