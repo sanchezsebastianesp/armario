@@ -363,6 +363,8 @@ for (const deficiencia of DEFICIENCIAS) {
 }
 
 test('demo: compartir un outfit (vídeo)', async ({ browser }, info) => {
+  // Solo graba un vídeo de demostración; necesita ffmpeg de Playwright (`npx playwright install ffmpeg`).
+  test.skip(!process.env.GRABAR_DEMO, 'Demo en vídeo: se ejecuta solo con GRABAR_DEMO=1.');
   test.slow();
   const dir = 'artifacts/demo';
   const context = await browser.newContext({
