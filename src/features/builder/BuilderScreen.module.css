@@ -1,33 +1,416 @@
+/* ---- huecos ---------------------------------------------------------------------------- */
+
 .grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.celda {
+  position: relative;
+  min-width: 0;
+  animation: entrar 240ms var(--ease) both;
+  animation-delay: calc(var(--i, 0) * 60ms);
+}
+
+/* Vestido o mono: ocupa arriba y abajo. */
+.ancha {
+  grid-column: span 2;
+}
+
+.hueco {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+  width: 100%;
+  height: 100%;
+  padding: var(--s2) var(--s2) var(--s3);
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  background: var(--surface);
+  color: var(--text);
+  text-align: left;
+}
+
+.marco {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1 / 1;
+  margin-bottom: var(--s1);
+  color: var(--text-2);
+}
+
+/* Con el doble de ancho, la misma altura que el resto de huecos. */
+.ancha .marco {
+  aspect-ratio: 2 / 1;
+}
+
+.marco svg {
+  width: 56px;
+  height: 56px;
+}
+
+/* La sombra del diseño separa del fondo las prendas claras (una camisa blanca sobre --surface). */
+.foto {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(var(--shadow));
+}
+
+.etiqueta {
+  padding: 0 var(--s1);
+  font-size: var(--fs-14);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* Dos puntos solo para lectores de pantalla: «Arriba: Vacío». No se ven. */
+.etiqueta::after {
+  content: '' / ':';
+}
+
+.lleno .etiqueta {
+  color: var(--text-2);
+}
+
+.nombre {
+  padding: 0 var(--s1);
+  font-size: var(--fs-14);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.libre .nombre {
+  color: var(--text-2);
+}
+
+.lleno .nombre {
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* Área táctil de 48 dp; el círculo visible es más pequeño para tapar poco la foto. */
+.quitar {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text);
+}
+
+.circulo {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--surface-2);
+}
+
+/* ---- secciones ------------------------------------------------------------------------- */
+
+.seccion {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+}
+
+.consejos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Pastel solo de fondo; el texto va en --text y el tono se lee en el icono y en la frase. */
+.consejo {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s3);
+  padding: var(--s3) var(--s4);
+  border-radius: var(--r-btn);
+  color: var(--text);
+  line-height: 1.4;
+  animation: aparecer 240ms var(--ease) both;
+}
+
+.consejo svg,
+.aviso svg {
+  flex: none;
+  margin-top: 1px;
+}
+
+.tonoOk {
+  background: var(--mint);
+}
+
+.tonoAviso {
+  background: var(--peach);
+}
+
+.tonoInfo {
+  background: var(--lilac);
+}
+
+.acciones {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+}
+
+.fila {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s3);
+}
+
+.aviso {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s3);
+  margin: 0;
+  padding: var(--s3) var(--s4);
+  border-radius: var(--r-btn);
+  background: var(--peach);
+  color: var(--text);
+  line-height: 1.4;
+}
+
+.nota,
+.texto {
+  margin: 0;
+  color: var(--text-2);
+  line-height: 1.5;
+}
+
+.texto {
+  color: var(--text);
+}
+
+.error {
+  margin: 0;
+  color: var(--error);
+  font-size: var(--fs-14);
+  font-weight: 600;
+}
+
+/* Favorito: el estado se ve por el icono (check), el fondo y el peso, además de aria-pressed. */
+.conmutador {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s2);
+  min-height: 48px;
+  padding: 0 var(--s4);
+  border: 1px solid var(--border);
+  border-radius: var(--r-btn);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: var(--fs-16);
+  font-weight: 500;
+  line-height: 1.2;
+  transition: background-color 160ms var(--ease);
+}
+
+.activo {
+  border-color: var(--accent-ink);
+  background: var(--blush);
+  font-weight: 600;
+}
+
+/* ---- etiquetas ------------------------------------------------------------------------- */
+
+.pastillas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pastilla {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s1);
+  min-height: 48px;
+  padding: 0 var(--s3) 0 var(--s4);
+  border: 0;
+  border-radius: var(--r-chip);
+  background: var(--lilac);
+  color: var(--text);
+  font-size: var(--fs-14);
+  font-weight: 500;
+}
+
+.nuevaEtiqueta {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--s2);
+}
+
+.campo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--s2);
+  min-width: 0;
+}
+
+.legend {
+  color: var(--text);
+  font-size: var(--fs-14);
+  font-weight: 600;
+}
+
+.input {
+  min-height: 48px;
+  padding: 0 var(--s4);
+  border: 1px solid var(--border);
+  border-radius: var(--r-btn);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: var(--fs-16);
+}
+
+/* ---- hoja de un hueco ------------------------------------------------------------------- */
+
+.grupo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+}
+
+.h3 {
+  font-size: var(--fs-16);
+}
+
+.opciones {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--s3);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.slot {
+.opcion {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--s3);
+  gap: var(--s2);
   width: 100%;
-  min-height: 144px;
-  padding: var(--s4);
+  height: 100%;
+  padding: var(--s2);
   border: 1px solid var(--border);
   border-radius: var(--r-card);
-  background: var(--surface);
-  color: var(--text-2);
+  background: var(--surface-2);
+  color: var(--text);
+  text-align: left;
 }
 
-.label {
-  color: var(--text);
+.elegida {
+  border-color: var(--accent-ink);
+  background: var(--blush);
+}
+
+.opcionMarco {
+  display: block;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--r-btn);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.opcionNombre {
+  font-size: var(--fs-14);
+  font-weight: 500;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s1);
+  font-size: var(--fs-14);
   font-weight: 600;
+}
+
+/* ---- compartir -------------------------------------------------------------------------- */
+
+.collage {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 52dvh;
+  object-fit: contain;
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  background: var(--bg);
+}
+
+.preparando {
+  margin: var(--s6) 0;
   text-align: center;
 }
 
-.note {
-  color: var(--text-2);
+/* ---- botón fijo ------------------------------------------------------------------------- */
+
+.espacioDock {
+  height: 56px;
+}
+
+.dock {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + var(--s4));
+  z-index: 5;
+  width: min(100%, var(--shell-max));
+  padding: 0 var(--page-x);
+  transform: translateX(-50%);
+}
+
+/* ---- movimiento: cascada de 60 ms; con reduced-motion, solo fundido ---------------------- */
+
+@keyframes entrar {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .celda,
+  .consejo {
+    animation-name: aparecer;
+    animation-duration: 120ms;
+    animation-delay: 0ms;
+  }
 }

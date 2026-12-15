@@ -5,6 +5,26 @@ const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-prac
 const ROUTES = ['hoy', 'armario', 'crear', 'diario', 'ajustes'] as const;
 
 async function expectNoViolations(page: Page) {
+  // axe mide el contraste de lo que se ve: espera a que la pantalla termine de montarse (el título sale antes que
+  // los datos de IndexedDB) y a que acaben las entradas en cascada, que nunca van en bucle.
+  await page.evaluate(
+    () =>
+      new Promise<void>((resolve) => {
+        const listo = () => {
+          observador.disconnect();
+          clearTimeout(tope);
+          resolve();
+        };
+        let calma = setTimeout(listo, 250);
+        const tope = setTimeout(listo, 3000);
+        const observador = new MutationObserver(() => {
+          clearTimeout(calma);
+          calma = setTimeout(listo, 250);
+        });
+        observador.observe(document.body, { childList: true, subtree: true });
+      }),
+  );
+  await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished.catch(() => undefined))));
   const { violations } = await new AxeBuilder({ page }).withTags(TAGS).analyze();
   const resumen = violations.map((v) => ({ regla: v.id, nodos: v.nodes.map((n) => n.target.join(' ')) }));
   expect(resumen, JSON.stringify(resumen, null, 1)).toEqual([]);
