@@ -4,7 +4,7 @@ import { Calendar, Layers, Shirt, Sun, type LucideIcon } from 'lucide-react';
 export const APP_NAME = 'Armario';
 
 export type TabId = 'hoy' | 'armario' | 'crear' | 'diario';
-export type RouteId = TabId | 'ajustes' | 'componentes';
+export type RouteId = TabId | 'ajustes' | 'componentes' | 'estadisticas';
 
 export const TABS: ReadonlyArray<{ id: TabId; label: string; icon: LucideIcon }> = [
   { id: 'hoy', label: 'Hoy', icon: Sun },
@@ -20,6 +20,7 @@ export const ROUTE_TITLES: Record<RouteId, string> = {
   diario: 'Diario',
   ajustes: 'Ajustes',
   componentes: 'Componentes',
+  estadisticas: 'Estadísticas',
 };
 
 export const DEFAULT_ROUTE: RouteId = 'hoy';

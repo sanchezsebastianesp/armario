@@ -3,6 +3,7 @@ import { BuilderScreen } from '../features/builder/BuilderScreen';
 import { CalendarScreen } from '../features/calendar/CalendarScreen';
 import { ClosetScreen } from '../features/closet/ClosetScreen';
 import { SettingsScreen } from '../features/settings/SettingsScreen';
+import { StatsScreen } from '../features/stats/StatsScreen';
 import { TodayScreen } from '../features/today/TodayScreen';
 import { ToastProvider } from '../ui/Toast';
 import { BottomNav } from './BottomNav';
@@ -21,6 +22,8 @@ function ScreenFor({ route }: { route: RouteId }) {
       return <BuilderScreen />;
     case 'diario':
       return <CalendarScreen />;
+    case 'estadisticas':
+      return <StatsScreen />;
     case 'ajustes':
       return <SettingsScreen />;
     case 'componentes':
@@ -73,7 +76,8 @@ export function App() {
           <ScreenFor route={route} />
         </main>
       </div>
-      <BottomNav current={route} />
+      {/* Estadísticas es una vista del Diario: su pestaña sigue marcada. */}
+      <BottomNav current={route === 'estadisticas' ? 'diario' : route} />
       <div className="visually-hidden" role="status" aria-live="polite">
         {announcement}
       </div>

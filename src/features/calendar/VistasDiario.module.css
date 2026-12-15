@@ -1,0 +1,34 @@
+.vistas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s2);
+  margin: 0;
+  padding: var(--s1);
+  border-radius: var(--r-btn);
+  background: var(--surface);
+  list-style: none;
+}
+
+.vista {
+  display: grid;
+  place-items: center;
+  min-height: 48px;
+  border: 2px solid transparent;
+  border-radius: var(--r-btn);
+  color: var(--text-2);
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 160ms var(--ease);
+}
+
+.vista:hover {
+  background: var(--surface-2);
+}
+
+.activa,
+.activa:hover {
+  border-color: var(--text);
+  background: var(--surface-2);
+  color: var(--text);
+  font-weight: 600;
+}
