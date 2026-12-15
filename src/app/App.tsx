@@ -6,7 +6,7 @@ import { SettingsScreen } from '../features/settings/SettingsScreen';
 import { TodayScreen } from '../features/today/TodayScreen';
 import { ToastProvider } from '../ui/Toast';
 import { BottomNav } from './BottomNav';
-import { routeHref, useRoute } from './router';
+import { useRoute } from './router';
 import { APP_NAME, ROUTE_TITLES, type RouteId } from './routes';
 import styles from './App.module.css';
 
@@ -59,8 +59,9 @@ export function App() {
     <ToastProvider>
       <a
         className={styles.skip}
-        href={routeHref(route)}
+        href="#main"
         onClick={(e) => {
+          // El router usa el hash: se evita navegar a #main y solo se enfoca <main>.
           e.preventDefault();
           mainRef.current?.focus();
         }}

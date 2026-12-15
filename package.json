@@ -10,6 +10,8 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "e2e": "playwright test",
+    "lighthouse": "node scripts/lighthouse.mjs",
     "icons": "node scripts/make-icons.mjs"
   },
   "dependencies": {
@@ -20,10 +22,13 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.0",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
+    "lighthouse": "^13.8.0",
     "typescript": "^7.0.2",
     "vite": "^8.4.3",
     "vite-plugin-pwa": "^2.0.0",
