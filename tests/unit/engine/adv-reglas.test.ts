@@ -7,7 +7,7 @@ import { generate, validateOutfit } from '../../../src/engine/generate';
 import { PALETTE } from '../../../src/engine/palette';
 import { mulberry32 } from '../../../src/engine/rng';
 import type { EngineGarment, Request, Slot, Weather } from '../../../src/engine/types';
-import { armarioBasico, armarioSintetico, colorDe, ctx, HOY, isoMenos, prenda, REPARTO_50, TIEMPO_CALOR, TIEMPO_FRIO, TIEMPO_TEMPLADO } from './helpers';
+import { FACTOR_TIEMPO, armarioBasico, armarioSintetico, colorDe, ctx, HOY, isoMenos, prenda, REPARTO_50, TIEMPO_CALOR, TIEMPO_FRIO, TIEMPO_TEMPLADO } from './helpers';
 
 type Out = { items: Partial<Record<Slot, string>> };
 const ids = (o: Out) => Object.values(o.items) as string[];
@@ -481,7 +481,7 @@ describe('ataque: escala', () => {
     const t0 = performance.now();
     const r = generate(g, { mode: 'today' }, ctx({ weather: TIEMPO_FRIO }));
     const ms = performance.now() - t0;
-    expect(ms).toBeLessThan(2000);
+    expect(ms).toBeLessThan(2000 * FACTOR_TIEMPO);
     expect(chequear(r.outfits, g, TIEMPO_FRIO)).toEqual([]);
   });
 
@@ -494,7 +494,7 @@ describe('ataque: escala', () => {
       ts.push(performance.now() - t0);
     }
     ts.sort((a, b) => a - b);
-    expect(ts[10]).toBeLessThan(150);
+    expect(ts[10]).toBeLessThan(150 * FACTOR_TIEMPO);
   });
 });
 

@@ -4,9 +4,9 @@ import { generate } from '../../../src/engine/generate';
 import { featuresOf, newModel, update } from '../../../src/engine/learn';
 import { queMeFalta } from '../../../src/engine/missing';
 import { prepararArmario } from '../../../src/engine/prepare';
-import { armarioSintetico, ctx, HOY, REPARTO_50, TIEMPO_CALOR, TIEMPO_FRIO, TIEMPO_TEMPLADO } from './helpers';
+import { FACTOR_TIEMPO, armarioSintetico, ctx, HOY, REPARTO_50, TIEMPO_CALOR, TIEMPO_FRIO, TIEMPO_TEMPLADO } from './helpers';
 
-const COTA_MS = 150;
+const COTA_MS = 150 * FACTOR_TIEMPO;
 
 function medir(fn: () => unknown, veces = 9): number[] {
   const ts: number[] = [];
@@ -59,6 +59,6 @@ describe('rendimiento con 50 prendas', () => {
   it('"qué me falta" con 50 prendas (pantalla del Diario, no va en el bucle de Hoy): menos de 3 s', () => {
     const g = armarioSintetico(54, REPARTO_50);
     const ts = medir(() => queMeFalta(g, HOY), 2);
-    expect(Math.max(...ts)).toBeLessThan(3000);
+    expect(Math.max(...ts)).toBeLessThan(3000 * FACTOR_TIEMPO);
   });
 });

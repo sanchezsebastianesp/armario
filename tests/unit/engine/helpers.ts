@@ -118,3 +118,6 @@ export function isoMenos(iso: string, dias: number): string {
   d.setUTCDate(d.getUTCDate() - dias);
   return d.toISOString().slice(0, 10);
 }
+
+/** Las cotas de tiempo se relajan en CI (máquinas compartidas y lentas); en local valen tal cual. */
+export const FACTOR_TIEMPO = process.env.CI ? 5 : 1;

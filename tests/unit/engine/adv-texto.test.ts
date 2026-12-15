@@ -8,7 +8,7 @@ import { queMeFalta } from '../../../src/engine/missing';
 import { estadisticas, type WearLite } from '../../../src/engine/stats';
 import { mulberry32 } from '../../../src/engine/rng';
 import type { EngineContext, EngineGarment, Request } from '../../../src/engine/types';
-import { armarioSintetico, ctx, prenda, TIEMPO_CALOR, TIEMPO_FRIO, HOY } from './helpers';
+import { FACTOR_TIEMPO, armarioSintetico, ctx, prenda, TIEMPO_CALOR, TIEMPO_FRIO, HOY } from './helpers';
 
 // ---------- utilidades ----------
 
@@ -106,7 +106,7 @@ describe('texto libre: fuzz', () => {
   it('cadenas de 1 MB no lanzan y responden en tiempo razonable', () => {
     const t0 = Date.now();
     const r = parsearTexto('falda roja '.repeat(90_000));
-    expect(Date.now() - t0).toBeLessThan(3000);
+    expect(Date.now() - t0).toBeLessThan(3000 * FACTOR_TIEMPO);
     expect(violacionesTexto('falda roja '.repeat(90_000))).toEqual([]);
     expect(r.ok).toBe(true);
   });
@@ -247,7 +247,7 @@ describe('validarRestricciones: JSON hostil', () => {
     expect(validarRestricciones({ include: [{ sub: 'a'.repeat(1_000_000) }] }).ok).toBe(false);
     expect(validarRestricciones({ occasion: 'b'.repeat(1_000_000) }).ok).toBe(false);
     expect(validarRestricciones({ include: Array.from({ length: 300_000 }, () => ({ sub: 'x' })) }).ok).toBe(false);
-    expect(Date.now() - t0).toBeLessThan(3000);
+    expect(Date.now() - t0).toBeLessThan(3000 * FACTOR_TIEMPO);
   });
 
   it('fuzz de JSON aleatorio: nunca lanza y ok:true cumple el esquema', () => {
@@ -359,7 +359,7 @@ describe('queMeFalta', () => {
     const armario = armarioSintetico(42, { top: 60, bottom: 60, onepiece: 30, outer: 40, shoes: 40, bag: 30, acc: 40 });
     const t0 = Date.now();
     queMeFalta(armario, HOY);
-    expect(Date.now() - t0).toBeLessThan(3000);
+    expect(Date.now() - t0).toBeLessThan(3000 * FACTOR_TIEMPO);
   }, 60_000);
 
   it('prendas con slot desconocido, NaN en atributos e ids duplicados no lanzan', () => {
@@ -429,7 +429,7 @@ describe('estadisticas', () => {
     const outfits = Array.from({ length: 20 }, (_, i) => ({ id: `o${i}`, favorite: i % 2 === 0 }));
     const t0 = Date.now();
     const r = estadisticas(armario, wears, outfits, HOY);
-    expect(Date.now() - t0).toBeLessThan(3000);
+    expect(Date.now() - t0).toBeLessThan(3000 * FACTOR_TIEMPO);
     expect(numerosFinitos(r)).toEqual([]);
     for (const u of [...r.masUsadas30, ...r.masUsadasTotal]) expect(ids.has(u.id)).toBe(true);
     for (const id of r.nuncaUsadas) expect(ids.has(id)).toBe(true);

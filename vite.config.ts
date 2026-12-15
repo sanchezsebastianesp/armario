@@ -76,5 +76,7 @@ export default defineConfig({
   test: {
     environment: 'node',
     include: ['src/**/*.test.ts', 'tests/unit/**/*.test.ts'],
+    // Hay pruebas de propiedades con cientos de armarios: en CI (2 núcleos) pasan de los 5 s por defecto.
+    testTimeout: 60_000,
   },
 })

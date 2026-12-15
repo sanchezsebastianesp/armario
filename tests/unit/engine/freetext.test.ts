@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { generate } from '../../../src/engine/generate';
 import { parsearTexto, restriccionesSchema, validarRestricciones } from '../../../src/engine/freetext';
 import { mismoTipo } from '../../../src/engine/lexicon';
-import { armarioSintetico, ctx, prenda } from './helpers';
+import { FACTOR_TIEMPO, armarioSintetico, ctx, prenda } from './helpers';
 
 describe('parser de palabras clave', () => {
   const casos: [string, Record<string, unknown>][] = [
@@ -83,7 +83,7 @@ describe('parser de palabras clave', () => {
   it('tarda poco con texto largo', () => {
     const t0 = performance.now();
     parsearTexto('falda roja y camiseta blanca, nada de verde '.repeat(200));
-    expect(performance.now() - t0).toBeLessThan(100);
+    expect(performance.now() - t0).toBeLessThan(100 * FACTOR_TIEMPO);
   });
 });
 
