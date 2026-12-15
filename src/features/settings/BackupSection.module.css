@@ -1,0 +1,99 @@
+.text {
+  margin-top: var(--s2);
+  color: var(--text-2);
+}
+
+.estado,
+.aviso,
+.error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s2);
+  margin-top: var(--s4);
+  line-height: 1.4;
+}
+
+.estado svg,
+.aviso svg,
+.error svg {
+  flex: none;
+  margin-top: 1px;
+}
+
+.aviso,
+.error {
+  padding: var(--s3);
+  border-radius: var(--r-btn);
+  color: var(--text);
+  font-size: var(--fs-14);
+}
+
+.aviso {
+  background: var(--peach);
+}
+
+.error {
+  background: var(--blush);
+}
+
+.acciones {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  margin-top: var(--s4);
+}
+
+.persistencia {
+  margin-top: var(--s6);
+  padding-top: var(--s4);
+  border-top: 1px solid var(--border);
+}
+
+.persistencia .estado {
+  margin: var(--s2) 0 var(--s3);
+  color: var(--text-2);
+}
+
+.sub {
+  font-size: var(--fs-16);
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.legend {
+  padding: 0;
+  margin-bottom: var(--s2);
+  font-weight: 600;
+}
+
+.opcion,
+.confirmar {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s3);
+  min-height: 48px;
+  padding: var(--s2) 0;
+}
+
+.opcion input,
+.confirmar input {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--primary);
+}
+
+.nota {
+  display: block;
+  color: var(--text-2);
+  font-size: var(--fs-14);
+}
