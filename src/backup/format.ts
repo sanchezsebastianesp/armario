@@ -59,6 +59,8 @@ export const swipeSchema = z.object({
   liked: z.boolean(),
   at: z.string(),
   features: z.array(z.string()),
+  /** 1,5 si fue «Me lo pongo hoy»; si falta, vale 1. Sin esto la importación lo borraba. */
+  peso: z.number().optional(),
 });
 
 export const wearSchema = z.object({

@@ -44,7 +44,11 @@ function tablas(): Tablas {
   return {
     garments: [prenda('g1', bytes(0, 1, 2, 250, 251, 252, 253, 254, 255)), prenda('g2', bytes(9, 8, 7), false)],
     outfits: [{ id: 'o1', items: { top: 'g1' }, tags: [], favorite: false, source: 'manual', createdAt: '2026-12-01T00:00:00.000Z' }],
-    swipes: [{ id: 3, outfitKey: 'k', liked: true, at: '2026-12-02T00:00:00.000Z', features: ['a'] }],
+    swipes: [
+      { id: 3, outfitKey: 'k', liked: true, at: '2026-12-02T00:00:00.000Z', features: ['a'] },
+      // «Me lo pongo hoy» cuenta como 1,5: la copia no puede perder ese peso.
+      { id: 4, outfitKey: 'k2', liked: true, at: '2026-12-03T00:00:00.000Z', features: ['b'], peso: 1.5 },
+    ],
     wears: [{ id: 4, date: '2026-12-03', garmentIds: ['g1'], status: 'puesto' }],
     model: [{ key: 'model', w: { a: 0.5 }, n: 3 }],
     settings: [{ key: 'ubicacion', value: { lat: 1, lon: 2 } }],
