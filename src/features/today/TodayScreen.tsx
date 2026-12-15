@@ -1,5 +1,6 @@
 import { Camera, Plus } from 'lucide-react';
 import { navigate } from '../../app/router';
+import { useGarmentCount } from '../../db';
 import { Screen } from '../../app/Screen';
 import { Button } from '../../ui/Button';
 import { Card } from '../../ui/Card';
@@ -43,6 +44,7 @@ function OnboardingProgress({ count }: { count: number }) {
 }
 
 export function TodayScreen() {
+  const total = useGarmentCount() ?? 0;
   return (
     <Screen title={todayTitle()}>
       <div className={styles.stack}>
@@ -57,9 +59,9 @@ export function TodayScreen() {
               Fotografía 5 prendas para empezar
             </h2>
             <p className={styles.text}>Con 5 prendas ya te propongo outfits que combinan.</p>
-            <OnboardingProgress count={0} />
+            <OnboardingProgress count={Math.min(total, GOAL)} />
             <Button variant="primary" size="lg" block icon={Plus} onClick={() => navigate('armario')}>
-              Añadir primera prenda
+              {total === 0 ? 'Añadir primera prenda' : 'Añadir prenda'}
             </Button>
           </div>
         </Card>

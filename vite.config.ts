@@ -40,6 +40,18 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,woff2,webmanifest}'],
+        // Pesos de IA (~100 MB, sin extensión): se guardan al primer uso y luego van sin red.
+        runtimeCaching: [
+          {
+            urlPattern: ({ url }) => url.pathname.includes('/imgly/'),
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'imgly-modelos',
+              expiration: { maxEntries: 80 },
+              cacheableResponse: { statuses: [0, 200] },
+            },
+          },
+        ],
       },
     }),
   ],

@@ -1,0 +1,101 @@
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+}
+
+.texto {
+  margin: 0;
+  color: var(--text-2);
+  font-size: var(--fs-16);
+  line-height: 1.5;
+}
+
+.estado {
+  margin: var(--s6) 0;
+  color: var(--text);
+  font-size: var(--fs-16);
+  text-align: center;
+}
+
+.preview {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: contain;
+  border-radius: var(--r-card);
+  background: var(--surface);
+}
+
+.aviso {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s2);
+  margin: 0;
+  padding: var(--s3);
+  border-radius: var(--r-btn);
+  background: var(--peach);
+  color: var(--text);
+  font-size: var(--fs-14);
+  line-height: 1.4;
+}
+
+.aviso svg {
+  flex: none;
+  margin-top: 1px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.legend {
+  padding: 0;
+  margin-bottom: var(--s2);
+  color: var(--text);
+  font-size: var(--fs-14);
+  font-weight: 600;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+
+.input {
+  min-height: 48px;
+  padding: 0 var(--s4);
+  border: 1px solid var(--border);
+  border-radius: var(--r-btn);
+  background: var(--surface-2);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--fs-16);
+}
+
+.input:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+.muestra {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid var(--text-2);
+}
+
+.error {
+  margin: 0;
+  color: var(--error);
+  font-size: var(--fs-14);
+  font-weight: 600;
+}

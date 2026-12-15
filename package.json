@@ -6,17 +6,22 @@
   "license": "AGPL-3.0-or-later",
   "scripts": {
     "dev": "vite",
+    "prebuild": "node scripts/fetch-models.mjs",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "e2e": "playwright test",
     "lighthouse": "node scripts/lighthouse.mjs",
-    "icons": "node scripts/make-icons.mjs"
+    "icons": "node scripts/make-icons.mjs",
+    "models": "node scripts/fetch-models.mjs"
   },
   "dependencies": {
     "@fontsource-variable/figtree": "^5.3.1",
     "@fontsource-variable/fraunces": "^5.3.2",
+    "@imgly/background-removal": "^1.7.0",
+    "dexie": "^4.4.7",
+    "dexie-react-hooks": "^4.4.0",
     "lucide-react": "^1.92.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
