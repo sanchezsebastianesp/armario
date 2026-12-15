@@ -62,13 +62,15 @@ test('añade una prenda, la ve en el armario y sigue tras recargar', async ({ pa
   await guardar.click();
   await expect(hoja).toBeHidden();
 
-  const tarjeta = page.getByRole('list', { name: 'Prendas' }).getByText(/^camiseta · /);
+  // Color exacto: #B3262E es justo el "rojo" de la paleta. En las otras dos se exige el nombre
+  // completo del color principal (sin aceptar "verde" o "azul" a secas); los secundarios del borde varían.
+  const tarjeta = page.getByRole('list', { name: 'Prendas' }).getByText('camiseta · rojo', { exact: true });
   await expect(tarjeta).toBeVisible();
   await expectNoViolations(page); // armario con una prenda
   await page.screenshot({ path: 'artifacts/capturas/armario-con-prenda.png' });
 
   await page.reload();
-  await expect(page.getByRole('list', { name: 'Prendas' }).getByText(/^camiseta · /)).toBeVisible();
+  await expect(page.getByRole('list', { name: 'Prendas' }).getByText('camiseta · rojo', { exact: true })).toBeVisible();
 });
 
 test('sin conexión, el recorte sigue funcionando con los pesos ya guardados', async ({ page, context }) => {
@@ -82,11 +84,12 @@ test('sin conexión, el recorte sigue funcionando con los pesos ya guardados', a
   const primera = await anadirPrenda(page, '#2E4B3A', 'pantalon');
   await primera.guardar.click();
   await expect(primera.hoja).toBeHidden();
+  await expect(page.getByRole('list', { name: 'Prendas' }).getByText(/^pantalon · verde botella(, [^·]+)?$/)).toBeVisible();
 
   await context.setOffline(true);
   const segunda = await anadirPrenda(page, '#4A6A8F', 'vaquero');
   await expect(segunda.hoja.getByText(/guardamos la foto tal cual/)).toHaveCount(0);
   await segunda.guardar.click();
   await expect(segunda.hoja).toBeHidden();
-  await expect(page.getByRole('list', { name: 'Prendas' }).getByText(/^vaquero · /)).toBeVisible();
+  await expect(page.getByRole('list', { name: 'Prendas' }).getByText(/^vaquero · denim(, [^·]+)?$/)).toBeVisible();
 });

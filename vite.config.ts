@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { defineConfig } from 'vitest/config'
+import type { Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 
@@ -11,13 +12,30 @@ const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 
   version: string
 }
 
+// onnxruntime-web trae un runtime wasm para WebGPU (~24 MB) que Vite emite aunque no se use.
+// El recorte va en CPU (device: 'cpu') y pide su wasm a /imgly/ (wasmPaths de @imgly/background-removal),
+// así que se quita del build. Si algún día se activa WebGPU, hay que quitar este plugin.
+function sinWasmWebGpu(): Plugin {
+  return {
+    name: 'sin-wasm-webgpu',
+    enforce: 'post',
+    generateBundle(_options, bundle) {
+      for (const nombre of Object.keys(bundle)) {
+        if (/ort-wasm-simd-threaded\.jsep-[\w-]+\.wasm$/.test(nombre)) delete bundle[nombre]
+      }
+    },
+  }
+}
+
 export default defineConfig({
   base,
   define: {
     __APP_VERSION__: JSON.stringify(pkg.version),
   },
+  worker: { plugins: () => [sinWasmWebGpu()] },
   plugins: [
     react(),
+    sinWasmWebGpu(),
     VitePWA({
       registerType: 'autoUpdate',
       manifest: {
