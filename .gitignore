@@ -9,3 +9,8 @@ test-results
 .DS_Store
 /bench-data
 /artifacts
+
+# Notas y plan privados (llevan datos personales): no se publican
+/PLAN.md
+/NOTAS-*.md
+/.claude

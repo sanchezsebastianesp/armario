@@ -1,6 +1,6 @@
 import { Calendar, Layers, Shirt, Sun, type LucideIcon } from 'lucide-react';
 
-/** Nombre provisional de la app (se decide con Sebastián al cerrar H1). */
+/** Nombre provisional de la app: se decide más adelante. */
 export const APP_NAME = 'Armario';
 
 export type TabId = 'hoy' | 'armario' | 'crear' | 'diario';
