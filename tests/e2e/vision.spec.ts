@@ -11,7 +11,7 @@ for (const deficiencia of DEFICIENCIAS) {
     const cdp = await context.newCDPSession(page);
     await cdp.send('Emulation.setEmulatedVisionDeficiency', { type: deficiencia });
     for (const ruta of RUTAS) {
-      await page.goto(`/#/${ruta}`);
+      await page.goto(`./#/${ruta}`);
       await page.getByRole('heading', { level: 1 }).waitFor();
       await page.evaluate(() => document.fonts.ready);
       await page.screenshot({ path: `artifacts/daltonismo/${deficiencia}-${ruta}.png` });

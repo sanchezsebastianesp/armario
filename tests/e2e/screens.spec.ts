@@ -12,7 +12,7 @@ async function expectNoViolations(page: Page) {
 
 for (const id of ROUTES) {
   test(`${id}: axe sin violaciones y captura`, async ({ page }) => {
-    await page.goto(`/#/${id}`);
+    await page.goto(`./#/${id}`);
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
     await page.evaluate(() => document.fonts.ready);
     await expectNoViolations(page);
@@ -21,7 +21,7 @@ for (const id of ROUTES) {
 }
 
 test('armario con la hoja abierta: axe sin violaciones y captura', async ({ page }) => {
-  await page.goto('/#/armario');
+  await page.goto('./#/armario');
   await page.getByRole('button', { name: 'Añadir prenda' }).click();
   await expect(page.getByRole('dialog', { name: 'Añadir prenda' })).toBeVisible();
   await expectNoViolations(page);
@@ -29,7 +29,7 @@ test('armario con la hoja abierta: axe sin violaciones y captura', async ({ page
 });
 
 test('crear con la hoja de un hueco abierta: axe sin violaciones', async ({ page }) => {
-  await page.goto('/#/crear');
+  await page.goto('./#/crear');
   await page.getByRole('button', { name: 'Calzado' }).click();
   await expect(page.getByRole('dialog', { name: 'Calzado' })).toBeVisible();
   await expectNoViolations(page);
