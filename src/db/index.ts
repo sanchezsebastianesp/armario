@@ -9,6 +9,7 @@ export const db = new ArmarioDB();
 /** Pide al navegador que no borre los datos ante presión de almacenamiento. Best effort. */
 export async function pedirAlmacenamientoPersistente(): Promise<boolean> {
   try {
+    if (await navigator.storage?.persisted?.()) return true; // ya concedido: no se vuelve a pedir
     if (navigator.storage?.persist) return await navigator.storage.persist();
   } catch {
     /* sin soporte o denegado: la app sigue funcionando */

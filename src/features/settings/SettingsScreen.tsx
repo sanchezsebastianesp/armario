@@ -1,5 +1,6 @@
 import { Screen } from '../../app/Screen';
 import { Card } from '../../ui/Card';
+import { BackupSection } from './BackupSection';
 import styles from './SettingsScreen.module.css';
 
 export function SettingsScreen() {
@@ -9,6 +10,7 @@ export function SettingsScreen() {
         <h2 id="ajustes-datos">Tus datos</h2>
         <p className={styles.text}>Tus datos viven solo en este móvil. Nada se sube a internet.</p>
       </Card>
+      <BackupSection />
       <Card as="section" aria-labelledby="ajustes-creditos">
         <h2 id="ajustes-creditos">Créditos y licencias</h2>
         <ul className={styles.list}>
